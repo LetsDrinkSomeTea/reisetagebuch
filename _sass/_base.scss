@@ -105,4 +105,11 @@ html {
     padding: var(--space-xs) 0;
     color: inherit;
   }
+
+  // Otherwise one of the links would be alone on a second line
+  @media (max-width: 480px) {
+    > span {
+      flex-basis: 100%;
+    }
+  }
 }

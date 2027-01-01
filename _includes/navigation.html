@@ -5,7 +5,7 @@ The replaced strings must match the markup in navigation-tree.html.
 {% capture nav %}{% include_cached navigation-tree.html %}{% endcapture %}
 
 {% assign related_urls = '' | split: '' %}
-{% if page.layout == 'day' %}
+{% if page.layout == 'day' or page.layout == 'recap' %}
   {% assign nav_page = site.pages | where: 'layout', 'journey' | where: 'journey', page.journey | first %}
   {% assign related_urls = related_urls | push: nav_page.url %}
 {% endif %}

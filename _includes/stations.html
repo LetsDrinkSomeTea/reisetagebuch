@@ -1,0 +1,19 @@
+{% comment %}
+Every heading of a day or recap is a station on the line behind the text, its emoji sits inside of the ring.
+Usage: include stations.html html=text
+slugify leaves nothing of an emoji but at most an invisible variation sign.
+{% endcomment %}
+{% assign station_sections = include.html | split: '<h2' %}
+{% for section in station_sections %}
+  {% if forloop.first %}{{ section }}{% continue %}{% endif %}
+  {% assign heading_tag = section | split: '>' | first | append: '>' %}
+  {% assign heading_text = section | remove_first: heading_tag %}
+  {% assign heading_icon = heading_text | split: ' ' | first %}
+  {% assign heading_letters = heading_icon | slugify | size %}
+  {% if heading_letters < 2 %}
+    {% assign heading_text = heading_text | remove_first: heading_icon %}
+  {% else %}
+    {% assign heading_icon = '' %}
+  {% endif %}
+  <h2{{ heading_tag }}<span class="station" aria-hidden="true">{{ heading_icon }}</span><span>{{ heading_text | replace_first: '</h2>', '</span></h2>' }}
+{% endfor %}

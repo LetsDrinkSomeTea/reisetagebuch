@@ -37,6 +37,15 @@ In `_data/journeys.yml` anlegen (`name`, `description`, `icon`, `color`), dazu `
 `color` färbt Fahrkarte, Linie und Knöpfe der Reise: `red`, `green`, `ochre`, `violet`, `teal`, ohne Angabe `blue`.
 Eine neue Farbe kommt in `$trip-colors` (`assets/css/style.scss`), mit Kontrast von mindestens 4,5 zu weißer Schrift.
 
+## Rückblick
+Nach dem Ende einer Reise: `journeys/<reise>/rueckblick.md` nach `_templates/recap-template.md`. Ausgewählte Momente, nicht alles.
+Ich-Form von Julian, im Ton der Einträge, keine Gedankenstriche und keine Semikolons. Nur, was in den Einträgen steht.
+- Jede Reise hat eigene Abschnitte (Mario Party, Bars, Tiere). Ein Abschnitt kann Bild, Text, Liste, Balken oder Zitat haben.
+- `zahlen`: drei Zahlen für oben, frei gewählt. `bilder`: drei Tage für die Vorschau auf der Reiseseite, der erste auch beim Teilen.
+- Bilder als `tag-4/main.jpg`, mit deutschem Alt-Text. Mehrere in einem Absatz stehen nebeneinander.
+- Vergleich als Balken: `{% include comparison.html data="Anna 710.003, Julian 696.858" %}`.
+- Entwurf immer vom Autor prüfen lassen.
+
 ## Verlauf der Reise: `_data/routen/<reise>.yml`
 Dateiname = Schlüssel in `_data/journeys.yml`. Ohne Datei erscheint die Reise nicht auf der Karte.
 

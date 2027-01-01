@@ -1,0 +1,16 @@
+{% comment %} Who had more? Usage in a recap: include comparison.html data="Anna 710.003, Julian 696.858" {% endcomment %}
+{% assign comparison_rows = include.data | split: ', ' %}
+{% assign comparison_max = 1 %}
+{% for row in comparison_rows %}
+  {% assign row_value = row | split: ' ' | last | remove: '.' | plus: 0 %}
+  {% if row_value > comparison_max %}{% assign comparison_max = row_value %}{% endif %}
+{% endfor %}
+<ul class="bars">
+{% for row in comparison_rows %}
+  {% assign row_text = row | split: ' ' | last %}
+  {% assign row_end = row_text | prepend: ' ' %}
+  {% assign row_name = row | replace: row_end, '' %}
+  {% assign row_value = row_text | remove: '.' | plus: 0 %}
+  {% include bar.html name=row_name value=row_value max=comparison_max text=row_text %}
+{% endfor %}
+</ul>

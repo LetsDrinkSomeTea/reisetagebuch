@@ -33,7 +33,17 @@ layout: default
     <script src="{{ '/assets/js/reading.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
     {% comment %} Rows with a preview and an arrow lead to another page {% endcomment %}
+    {% assign recap_page = site.pages | where: 'layout', 'recap' | where: 'journey', trip_key | first %}
     <div class="ways">
+      {% if recap_page %}
+        <a class="way" href="{{ recap_page.url | relative_url }}">
+          <span class="way__preview">
+            {% for recap_day in recap_page.bilder %}<img src="{{ '/assets/vorschau/' | append: trip_key | append: '/tag-' | append: recap_day | append: '.jpg' | relative_url }}" alt="" width="800" height="533">{% endfor %}
+          </span>
+          <span class="way__text"><strong>Rückblick</strong><span>Unsere besten Momente</span></span>
+          {% include icon.html name="right" %}
+        </a>
+      {% endif %}
       {% if site.data.routen[trip_key] %}
         {% assign map_path = '/assets/karte/' | append: trip_key | append: '.svg' %}
         {% assign map_file = site.static_files | where: 'path', map_path | first %}

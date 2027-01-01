@@ -286,8 +286,13 @@ $beside-band: 3.1rem;
     margin-top: 1.5rem;
   }
 
+  > .bars {
+    margin: 1rem 0 1.2rem $beside-band;
+    padding: 0;
+  }
+
   // Lists begin beside the band like the headings, every item is a small stop on it
-  > ul {
+  > ul:not(.bars) {
     margin-left: 0;
     padding-left: $beside-band;
     list-style: none;
@@ -328,6 +333,82 @@ $beside-band: 3.1rem;
       width: $beside-band - $band-end;
       height: 10px;
       background: var(--trip);
+    }
+  }
+}
+
+// Best moments of a journey (_layouts/recap.html), looks like an entry
+.recap {
+  .journey-head a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  // The lower part of the ticket, below its perforated edge
+  .journey-head:not(:last-child) {
+    margin-bottom: 0;
+  }
+
+  &__stub {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.7rem 1.15rem 0.9rem;
+    border-radius: 0 0 14px 14px;
+    background: var(--sidebar-bg);
+
+    dt {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+  }
+
+  .page-content {
+    margin-top: var(--space-lg);
+  }
+
+  .entry-footer {
+    margin-top: var(--space-xxl);
+  }
+
+  // The day a quote is from
+  blockquote p + p {
+    margin-top: 0.25rem;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .entry-content ul + p:has(img) {
+    margin-top: 1.2rem;
+  }
+
+  // Several photos in one paragraph stand side by side
+  .entry-content p:has(.entry-photo ~ .entry-photo) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 0.4rem;
+
+    .entry-photo {
+      width: 100%;
+    }
+
+    img {
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+
+    br {
+      display: none;
     }
   }
 }
@@ -497,25 +578,51 @@ $beside-band: 3.1rem;
   }
 }
 
+// Text and stamp side by side, the buttons below
 .day-end {
-  display: flow-root;
-  overflow: visible;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: center;
   padding: var(--space-lg);
   border-radius: var(--border-radius);
   background: var(--sidebar-bg);
 
   p {
+    grid-column: 1;
     margin: 0;
-  }
-
-  p {
-    margin-bottom: var(--space-md);
     font-family: var(--font-family-heading);
     font-size: 1.35rem;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  // Sticks out at the top, like stamped over the edge
+  .stamp {
+    grid-column: 2;
+    grid-row: 1;
+    width: clamp(6.6rem, 34vw, 9.4rem);
+    margin: -3.2rem -0.4rem 0 0;
+  }
+
+  .button-row {
+    grid-column: 1 / -1;
   }
 
   .button--ghost {
     background: var(--background-color);
+  }
+
+  @media (max-width: 640px) {
+    .button {
+      flex: 1 1 auto;
+    }
+  }
+
+  @media (max-width: 360px) {
+    p {
+      font-size: 1.15rem;
+    }
   }
 }
 

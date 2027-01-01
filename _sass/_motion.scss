@@ -284,6 +284,32 @@
     animation: bar-drive 0.8s cubic-bezier(0.2, 0.6, 0.2, 1) backwards;
   }
 
+  // A recap: lists arrive stop by stop, quotes swing out on their hook (motion.js). Photos are always there and grow
+  // to their full size while they are scrolled in
+  .recap .entry-content {
+    @supports (animation-timeline: view()) {
+      .entry-photo {
+        animation: grow linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
+
+    ul.is-waiting > li,
+    blockquote.is-waiting {
+      opacity: 0;
+    }
+
+    ul.is-moving > li {
+      animation: stop-in 0.24s calc(var(--nr) * 0.05s) ease-out backwards;
+    }
+
+    blockquote.is-moving {
+      transform-origin: -1.3rem 50%;
+      animation: swing 0.48s ease-out backwards;
+    }
+  }
+
   // The latest station while travelling, three times when it comes into view (motion.js)
   .stop__ring.is-pulsing,
   .day-group h3.is-pulsing::before,
@@ -365,6 +391,20 @@
 
 @keyframes bar-drive {
   from { --share: 0%; }
+}
+
+@keyframes grow {
+  from { transform: scale(0.8); }
+}
+
+@keyframes stop-in {
+  from { opacity: 0; transform: translateX(-0.8rem); }
+}
+
+@keyframes swing {
+  from { opacity: 0; transform: rotate(-5deg); }
+  45% { opacity: 1; transform: rotate(1.6deg); }
+  75% { transform: rotate(-0.6deg); }
 }
 
 @keyframes stamp-down {

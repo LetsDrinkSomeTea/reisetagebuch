@@ -28,7 +28,7 @@
     </script>
     <script src="{{ '/assets/js/common.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
     <script src="{{ '/assets/js/page-change.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-    {% if page.layout == 'day' or page.layout == 'city' or page.layout == 'journey' %}<link rel="expect" href="#page-head" blocking="render">{% endif %}
+    {% if page.layout == 'day' or page.layout == 'city' or page.layout == 'journey' or page.layout == 'recap' %}<link rel="expect" href="#page-head" blocking="render">{% endif %}
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     {% if page.stylesheet %}<link rel="stylesheet" href="{{ page.stylesheet | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
   </head>

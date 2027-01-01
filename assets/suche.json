@@ -5,7 +5,7 @@ sitemap: false
 {% comment %} Everything the site search finds (assets/js/search.js): journeys and places by name, days by text {% endcomment %}
 {% include trip-keys.html %}
 {"trips": [
-{% for search_trip in trip_keys %}{% include trip-data.html journey=search_trip %}{"name": {{ trip_name | jsonify }}, "url": {{ trip_url | relative_url | jsonify }}, "meta": {{ trip_range | jsonify }}}{% unless forloop.last %},{% endunless %}
+{% for search_trip in trip_keys %}{% include trip-data.html journey=search_trip %}{"name": {{ trip_name | jsonify }}, "url": {{ trip_url | relative_url | jsonify }}, "meta": {{ trip_range | jsonify }}}{% assign recap_page = site.pages | where: 'layout', 'recap' | where: 'journey', search_trip | first %}{% if recap_page %},{"name": {{ recap_page.title | jsonify }}, "url": {{ recap_page.url | relative_url | jsonify }}, "meta": {{ trip_range | jsonify }}}{% endif %}{% unless forloop.last %},{% endunless %}
 {% endfor %}], "places": [
 {% assign search_places = site.pages | where: 'layout', 'country' %}{% assign search_cities = site.pages | where: 'layout', 'city' %}{% assign search_places = search_places | concat: search_cities %}
 {% for place in search_places %}{% assign place_country = site.data.countries[place.country] %}{% if place.layout == 'city' %}{% assign place_name = site.data.cities[place.city].name %}{% assign place_meta = place_country.name %}{% else %}{% assign place_name = place_country.name %}{% assign place_meta = 'Land' %}{% endif %}{"name": {{ place_name | jsonify }}, "url": {{ place.url | relative_url | jsonify }}, "meta": {{ place_meta | jsonify }}}{% unless forloop.last %},{% endunless %}

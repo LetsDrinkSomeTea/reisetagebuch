@@ -5,7 +5,7 @@
     {%- unless text_city == 'roadtrip' and page.city.size > 1 -%}{%- assign text_places = text_places | push: site.data.cities[text_city].name -%}{%- endunless -%}
   {%- endfor -%}
   Tag {{ page.day }}, {{ site.data.journeys[page.journey].name }}: {{ text_places | compact | join: ' und ' }}, {% include date-range.html from=page.date to=page.date %}
-{%- elsif page.layout == 'journey' -%}
+{%- elsif page.layout == 'journey' or page.layout == 'recap' -%}
   {%- assign text_days = site.pages | where: 'layout', 'day' | where: 'journey', page.journey | sort: 'date' -%}
   {%- assign text_first = text_days | first -%}
   {%- assign text_last = text_days | last -%}

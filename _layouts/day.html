@@ -40,24 +40,7 @@ layout: default
       {% assign day_content = day_content | replace: photo_old, photo_new %}
     {% endfor %}
     {% assign day_content = day_content | replace: '<img ', '<img loading="lazy" decoding="async" ' | replace_first: 'loading="lazy" ', '' %}
-    {% comment %}
-    Every heading is a station on the line behind the text, its emoji sits inside of the ring.
-    slugify leaves nothing of an emoji but at most an invisible variation sign.
-    {% endcomment %}
-    {% assign day_sections = day_content | split: '<h2' %}
-    {% for section in day_sections %}
-      {% if forloop.first %}{{ section }}{% continue %}{% endif %}
-      {% assign heading_tag = section | split: '>' | first | append: '>' %}
-      {% assign heading_text = section | remove_first: heading_tag %}
-      {% assign heading_icon = heading_text | split: ' ' | first %}
-      {% assign heading_letters = heading_icon | slugify | size %}
-      {% if heading_letters < 2 %}
-        {% assign heading_text = heading_text | remove_first: heading_icon %}
-      {% else %}
-        {% assign heading_icon = '' %}
-      {% endif %}
-      <h2{{ heading_tag }}<span class="station" aria-hidden="true">{{ heading_icon }}</span><span>{{ heading_text | replace_first: '</h2>', '</span></h2>' }}
-    {% endfor %}
+    {% include stations.html html=day_content %}
   </div>
 
   <footer class="entry-footer">
@@ -87,6 +70,10 @@ layout: default
             {% assign later_trip = other_key %}
           {% endfor %}
           <div class="button-row">
+            {% assign recap_page = site.pages | where: 'layout', 'recap' | where: 'journey', trip_key | first %}
+            {% if recap_page %}
+              <a class="button archive-only" href="{{ recap_page.url | relative_url }}">{% include icon.html name="book" %}Rückblick</a>
+            {% endif %}
             {% if later_trip != '' %}
               <a class="button" href="{{ '/journeys/' | append: later_trip | append: '/' | relative_url }}">Nächste Reise: {{ site.data.journeys[later_trip].name }}{% include icon.html name="right" %}</a>
             {% endif %}

@@ -28,6 +28,7 @@ A GitHub Pages-powered travel journal built with Jekyll. Content for journeys, p
 - `feed.xml` lists the 20 latest days for feed readers, `_includes/share-text.html` is the line below the title of shared links. The icon is drawn in `assets/icon/icon.svg`, the PNG files next to it are copies in fixed sizes.
 - `assets/js/anniversary.js` shows the postcard “Heute vor einem Jahr” on the start page, on dates with a day and a photo.
 - `assets/js/reading.js` remembers the day read last (only in the browser) and offers to go on from there.
+- `journeys/<journey>/rueckblick.md` (`_layouts/recap.html`) is the recap of a finished journey: chosen moments, written by hand. The page of the journey links to it as soon as the file exists, see `AGENTS.md`.
 - `assets/suche.json` holds the names and texts for the search field and is built by Jekyll.
 - Keep the English alt texts of the template (`![Breakfast]` …); the day layout translates them via `_data/image-types.yml`.
 - Use Liquid helpers for links: `{{ site.baseurl }}/path` ensures GitHub Pages builds stay portable.

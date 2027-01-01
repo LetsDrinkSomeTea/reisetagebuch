@@ -1,0 +1,55 @@
+---
+layout: default
+---
+
+{% comment %} The best moments of a finished journey, chosen and written by hand: journeys/<journey>/rueckblick.md {% endcomment %}
+{% include trip-data.html journey=page.journey %}
+{% comment %} The line begins at the first station, so the words before it stand above {% endcomment %}
+{% assign recap_intro = content | split: '<h2' | first %}
+<article class="day-entry recap">
+  <header id="page-head" class="journey-head">
+    <h1>Rückblick</h1>
+    <p><a href="{{ trip_url | relative_url }}">{{ trip_name }}</a><br>{{ trip_range }}</p>
+  </header>
+
+  {% if page.zahlen %}
+  <dl class="recap__stub">
+    {% for figure in page.zahlen %}
+      <div><dt>{{ figure[0] }}</dt><dd>{{ figure[1] }}</dd></div>
+    {% endfor %}
+  </dl>
+  {% endif %}
+
+  <div class="page-content">{{ recap_intro }}</div>
+
+  <div class="entry-content">
+    {% comment %} Photos are written as "tag-4/main.jpg"; their sizes keep the page from jumping {% endcomment %}
+    {% assign recap_content = content | remove_first: recap_intro | replace: '<img ', '<img loading="lazy" decoding="async" ' %}
+    {% for photo_day in site.data.bildmasse[page.journey] %}
+      {% assign photo_folder = photo_day[0] | prepend: '"' | append: '/' %}
+      {% if recap_content contains photo_folder %}
+        {% for photo in photo_day[1] %}
+          {% assign photo_size = photo[1] %}
+          {% assign photo_ratio = photo_size[0] | times: 1.0 | divided_by: photo_size[1] | round: 4 %}
+          {% capture photo_old %}{{ photo_folder }}{{ photo[0] }}"{% endcapture %}
+          {% capture photo_new %}{{ photo_old }} width="{{ photo_size[0] }}" height="{{ photo_size[1] }}" style="--ratio: {{ photo_ratio }}"{% endcapture %}
+          {% assign recap_content = recap_content | replace: photo_old, photo_new %}
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+    {% include stations.html html=recap_content %}
+  </div>
+
+  <footer class="entry-footer">
+    <div class="day-end">
+      {% assign stamp_city = trip_last.city | first %}
+      {% assign stamp_place = site.data.cities[stamp_city].name %}
+      {% include stamp.html place=stamp_place date=trip_last.date %}
+      <p>Lust auf die ganze Geschichte?</p>
+      <div class="button-row">
+        <a class="button" href="{{ trip_first.url | relative_url }}">{% include icon.html name="book" %}Tag 1 lesen</a>
+        <a class="button button--ghost" href="{{ trip_url | relative_url }}">{% include icon.html name="list" %}Alle Tage</a>
+      </div>
+    </div>
+  </footer>
+</article>

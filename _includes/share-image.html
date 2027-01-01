@@ -1,10 +1,12 @@
 {% comment %}
 Preview image for shared links: the small copy of the picture of the day (scripts/vorschaubilder.py).
-Day pages use their own, all other pages the one of the latest day that has a copy.
+Day pages use their own, recaps their first one, all other pages the one of the latest day that has a copy.
 {% endcomment %}
 {% assign share_path = '' %}
 {% if page.layout == 'day' %}
   {% assign share_path = '/assets/vorschau/' | append: page.journey | append: '/tag-' | append: page.day | append: '.jpg' %}
+{% elsif page.layout == 'recap' %}
+  {% assign share_path = '/assets/vorschau/' | append: page.journey | append: '/tag-' | append: page.bilder[0] | append: '.jpg' %}
 {% else %}
   {% assign share_days = site.pages | where: 'layout', 'day' %}
   {% if page.journey %}

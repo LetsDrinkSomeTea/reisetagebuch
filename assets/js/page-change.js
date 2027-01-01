@@ -1,7 +1,8 @@
 /*
  * Movement between two pages (view transitions across documents), one of these kinds:
  * - forward, back: along the line of a journey (days, cities), the line travels on by one station
- * - open, close: a ticket is torn off, the coloured part becomes the head of the journey, and back again
+ * - open, close: a ticket is torn off, the coloured part becomes the head of the journey, and back again;
+ *   between a journey and its recap the head just stays
  * - day-open, day-close: the mark of a day in a list grows into its station on the line, and back again
  * - page: anything else on wide screens, only the mark in the bar moves to the other part of the site
  * This file only gives the parts their names, the movement itself is in _sass/_motion.scss. It has to run before the
@@ -25,6 +26,10 @@
 
   function path(url) {
     return url ? new URL(url, location.href).pathname : '';
+  }
+
+  function folder(url) {
+    return path(url).replace(/[^/]*$/, '');
   }
 
   function inView(element) {
@@ -137,7 +142,7 @@
       return true;
     }
     if (kind === 'open') return nameJourney();
-    if (kind === 'close') return nameTicket(url);
+    if (kind === 'close') return nameTicket(url) || (folder(url) === folder(location.href) && nameJourney());
     if (kind === 'day-open') return nameStation();
     if (kind === 'day-close') return nameRow(url);
     return document.querySelector('.topnav').getClientRects().length > 0;
